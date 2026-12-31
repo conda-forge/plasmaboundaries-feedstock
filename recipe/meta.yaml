@@ -1,5 +1,5 @@
 {% set name = "plasmaboundaries" %}
-{% set version = "0.1.8" %}
+{% set version = "0.2.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,23 +7,25 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 21fd323aaba978fa17efaa0cecf89fdbdf10ef5bee78d2fe7d2212a32a9439d5
+  sha256: ed6981a9954423823b9d9093099e974d48c277eb41f37ea482df3c918e4ffbad
 
 build:
-  number: 2
+  number: 0
   noarch: python
-  script: {{ PYTHON }} -m pip install . -vv
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
 requirements:
   host:
     - python {{ python_min }}
     - pip
+    - setuptools >=77
+    - setuptools-scm >=8
   run:
     - python >={{ python_min }}
-    - matplotlib-base
-    - scipy
-    - numpy
-    - sympy
+    - matplotlib-base >=3.8
+    - scipy >=1.7.0
+    - numpy >=1.21.1
+    - sympy >=1.8
 
 test:
   requires:
@@ -32,7 +34,7 @@ test:
     - plasmaboundaries
 
 about:
-  home: https://github.com/RemiTheWarrior/plasma-boundaries
+  home: https://github.com/fusion-energy/plasmaboundaries
   license: MIT
   license_family: MIT
   license_file: LICENSE.txt
@@ -44,7 +46,7 @@ about:
     found in "One size fits all" analytical solutions to the Grad-Shafranov equation, Physics of Plasmas 17 (2010).'
 
   doc_url: https://plasma-boundaries.readthedocs.io/en/latest/
-  dev_url: https://github.com/RemiTheWarrior/plasma-boundaries
+  dev_url: https://github.com/fusion-energy/plasmaboundaries
 
 extra:
   recipe-maintainers:
